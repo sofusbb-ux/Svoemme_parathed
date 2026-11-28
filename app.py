@@ -15,7 +15,7 @@ st.set_page_config(
 
 SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ4z1vstw_vNusCuZdgYesIYbmvI52mD3sYKlTykpk370wyGAnfpbdru0VCj7c7CX9JBWzeBi_d1Evf/pub?gid=1598959285&single=true&output=csv"
 POLAR_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ4z1vstw_vNusCuZdgYesIYbmvI52mD3sYKlTykpk370wyGAnfpbdru0VCj7c7CX9JBWzeBi_d1Evf/pub?gid=244605641&single=true&output=csv"
-ATHLETE_NAME = "Sofus Balladone"
+ATHLETE_NAME = "Sofus"
 LOGO_FILE = "agf_logo.png"
 
 # Faste træningstider (0 = Mandag ... 6 = Søndag)
@@ -128,7 +128,7 @@ def get_base64_image(image_path: str) -> str:
 
 logo_b64 = get_base64_image(LOGO_FILE)
 
-# --- AGF.DK FARVETEMA & FIFA 13 RESTITUTIONSBAR (CSS) ---
+# --- AGF.DK FARVETEMA, PILL-NAVIGATION & RESTITUTIONSBAR (CSS) ---
 watermark_css = (
     f"""
     .stApp::before {{
@@ -156,10 +156,10 @@ watermark_css = (
 st.markdown(
     f"""
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
     html, body, [class*="css"], .stApp {{
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
     }}
 
     /* AGF.dk dyb midnatsblå baggrund */
@@ -191,14 +191,104 @@ st.markdown(
     /* Sidebar i mørkere AGF-marine */
     [data-testid="stSidebar"] {{
         background-color: #0e111e;
-        border-right: 1px solid rgba(255, 255, 255, 0.14);
+        border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }}
+
+    [data-testid="stSidebar"] > div:first-child {{
+        padding-top: 1.4rem;
     }}
 
     .sidebar-logo {{
-        width: 125px;
+        width: 112px;
         filter: grayscale(1) invert(1) contrast(2);
         mix-blend-mode: screen;
-        margin-bottom: 8px;
+        margin-bottom: 14px;
+    }}
+
+    /* Hold-header i sidebar (inspireret af AGF1-dropdown i referencebillede) */
+    .agf-team-header {{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        margin-bottom: 14px;
+        border-radius: 12px;
+        background-color: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }}
+
+    .agf-team-left {{
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 800;
+        font-size: 0.96rem;
+        letter-spacing: 0.02em;
+        color: #ffffff;
+    }}
+
+    .agf-team-arrows {{
+        color: #8f9bb3;
+        font-size: 0.72rem;
+        line-height: 1;
+        display: flex;
+        flex-direction: column;
+    }}
+
+    .agf-nav-section {{
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #7c879e;
+        padding: 14px 14px 6px 14px;
+        letter-spacing: 0.03em;
+    }}
+
+    /* Pill-navigation knapper i sidebar */
+    [data-testid="stSidebar"] .stButton > button {{
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        text-align: left !important;
+        padding: 0.78rem 1.1rem !important;
+        border-radius: 16px !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        font-size: 0.96rem !important;
+        text-transform: none !important;
+        letter-spacing: 0.005em !important;
+        margin-bottom: 4px !important;
+        transition: all 0.18s ease !important;
+    }}
+
+    /* Aktiv side = Hvidt pill-kort (som Dashboard i referencebilledet) */
+    [data-testid="stSidebar"] .stButton > button[kind="primary"] {{
+        background-color: #ffffff !important;
+        color: #131727 !important;
+        font-weight: 700 !important;
+        border: none !important;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+    }}
+
+    [data-testid="stSidebar"] .stButton > button[kind="primary"]:hover {{
+        background-color: #f4f6fa !important;
+        transform: none !important;
+    }}
+
+    /* Inaktiv side = Transparent med afdæmpet tekst */
+    [data-testid="stSidebar"] .stButton > button[kind="secondary"] {{
+        background-color: transparent !important;
+        color: #9ba5be !important;
+        font-weight: 600 !important;
+        border: 1px solid transparent !important;
+        box-shadow: none !important;
+    }}
+
+    [data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover {{
+        background-color: rgba(255, 255, 255, 0.06) !important;
+        color: #ffffff !important;
+        transform: none !important;
     }}
 
     /* Micro-labels (uppercase i AGF-stil) */
@@ -254,7 +344,7 @@ st.markdown(
     }}
 
     .agf-kpi-unit {{
-        font-family: 'Inter', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 0.85rem;
         font-weight: 500;
         color: #9ba5be;
@@ -278,8 +368,9 @@ st.markdown(
         color: #ffffff;
     }}
 
-    /* AGF.dk pille-formede hvide knapper */
-    .stButton>button, [data-testid="stFormSubmitButton"]>button {{
+    /* Hovedindholdets pille-formede hvide knapper */
+    [data-testid="stAppViewContainer"] .stButton>button,
+    [data-testid="stFormSubmitButton"]>button {{
         background-color: #ffffff !important;
         color: #131727 !important;
         border: none !important;
@@ -293,7 +384,8 @@ st.markdown(
         transition: all 0.2s ease !important;
     }}
 
-    .stButton>button:hover, [data-testid="stFormSubmitButton"]>button:hover {{
+    [data-testid="stAppViewContainer"] .stButton>button:hover,
+    [data-testid="stFormSubmitButton"]>button:hover {{
         background-color: #e2e6f0 !important;
         transform: translateY(-1px);
     }}
@@ -439,7 +531,6 @@ def calculate_race_splits(total_sec: float, splits_50_pct: list, is_short_course
         for i in range(half, len(pcts)):
             pcts[i] -= shift_per_split
 
-    # Normalisér så summen altid er 100.0%
     total_pct = sum(pcts)
     pcts = [p / total_pct for p in pcts]
 
@@ -460,7 +551,6 @@ def calculate_race_splits(total_sec: float, splits_50_pct: list, is_short_course
             }
         )
 
-    # Udregn 25m splits (første 25m inkluderer startspring og er ca. 5,5% hurtigere end anden 25m af 1. 50m)
     rows_25 = []
     cum_25 = 0.0
     for idx, r50 in enumerate(rows_50):
@@ -641,34 +731,69 @@ if not st.session_state["coach_logged_in"]:
     st.stop()
 
 
-# --- SIDEBAR NAVIGATION ---
+# --- SIDEBAR NAVIGATION (PILL-STIL SOM REFERENCEBILLEDE) ---
+if "active_page" not in st.session_state:
+    st.session_state["active_page"] = "Daglig Parathed"
+
 with st.sidebar:
     if logo_b64:
         st.markdown(
             f'<img src="data:image/png;base64,{logo_b64}" class="sidebar-logo" alt="AGF Svømning">',
             unsafe_allow_html=True,
         )
-    st.markdown('<div class="agf-label">AGF SVØMNING · NAVIGATION</div>', unsafe_allow_html=True)
-    valgt_side = st.radio(
-        "Vælg visning",
-        ["Daglig Parathed", "Race Pacing Guide"],
-        label_visibility="collapsed",
+
+    # Hold-header øverst (AGF Svømning)
+    st.markdown(
+        """
+        <div class="agf-team-header">
+            <div class="agf-team-left">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9ba5be" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span>AGF Svømning</span>
+            </div>
+            <div class="agf-team-arrows">
+                <span>⌃</span>
+                <span style="margin-top:-4px;">⌄</span>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    st.divider()
+    # Primære menupunkter med hvidt pill-kort på aktiv side
+    nav_items = [
+        ("Daglig Parathed", "⌂   Dashboard & Parathed"),
+        ("Race Pacing Guide", "⏱   Race Pacing Guide"),
+    ]
 
-    if valgt_side == "Daglig Parathed":
-        st.markdown('<div class="agf-label">ATLET</div>', unsafe_allow_html=True)
-        st.selectbox("Vælg atlet", [ATHLETE_NAME], label_visibility="collapsed")
-
-        if st.button("Opdatér data"):
-            st.cache_data.clear()
+    for page_key, label_txt in nav_items:
+        is_active = st.session_state["active_page"] == page_key
+        if st.button(
+            label_txt,
+            key=f"nav_{page_key}",
+            type="primary" if is_active else "secondary",
+            use_container_width=True,
+        ):
+            st.session_state["active_page"] = page_key
             st.rerun()
 
-        st.divider()
-        st.caption("Synkroniserer automatisk med Google Sheets & Polar Flow.")
+    st.markdown('<div class="agf-nav-section">Atlet & Data</div>', unsafe_allow_html=True)
+
+    if st.session_state["active_page"] == "Daglig Parathed":
+        st.selectbox("Vælg atlet", [ATHLETE_NAME], label_visibility="collapsed")
+        st.write("")
+        if st.button("↻   Opdatér data", key="btn_refresh_nav", type="secondary", use_container_width=True):
+            st.cache_data.clear()
+            st.rerun()
+        st.caption("Synkroniseret med Google Sheets & Polar Flow.")
     else:
-        st.caption("Split-beregner baseret på procentvise løbsprofiler fra internationale finaler.")
+        st.caption("Procentbaseret split-model ud fra internationale finaler.")
+
+valgt_side = st.session_state["active_page"]
 
 
 # ==============================================================================
@@ -756,7 +881,7 @@ if valgt_side == "Daglig Parathed":
                         <div class="agf-label">SAMLET PARATHEDSSCORE</div>
                         <div style="display:flex; align-items:baseline; justify-content:space-between;">
                             <span style="font-family:'Montserrat',sans-serif; font-size: 2.15rem; font-weight: 800; letter-spacing: -0.02em; color: #ffffff;">
-                                {score} <span style="font-family:'Inter',sans-serif; font-size: 1rem; font-weight: 500; color: #9ba5be;">/ 10</span>
+                                {score} <span style="font-family:'Plus Jakarta Sans',sans-serif; font-size: 1rem; font-weight: 500; color: #9ba5be;">/ 10</span>
                             </span>
                             <span style="font-size: 0.9rem; font-weight: 600; color: #ffffff;">{status_tekst}</span>
                         </div>
@@ -980,7 +1105,7 @@ if valgt_side == "Daglig Parathed":
                 )
 
                 fig.update_layout(
-                    font=dict(family="Inter, sans-serif", color="#b8c0d4"),
+                    font=dict(family="Plus Jakarta Sans, sans-serif", color="#b8c0d4"),
                     paper_bgcolor="rgba(27, 32, 54, 0.88)",
                     plot_bgcolor="rgba(0, 0, 0, 0)",
                     yaxis=dict(
@@ -1077,7 +1202,6 @@ else:
 
     df_50, df_25 = calculate_race_splits(total_sek, profil["splits_50"], is_sc)
 
-    # Udregn nøgletal til topkort
     half_idx = len(df_50) // 2
     first_half_sec = df_50.iloc[:half_idx]["split_sec"].sum()
     second_half_sec = df_50.iloc[half_idx:]["split_sec"].sum()
@@ -1097,7 +1221,6 @@ else:
         unsafe_allow_html=True,
     )
 
-    # 3 KPI-kort for løbsplanen
     st.markdown(
         f"""
         <div class="agf-kpi-grid-3">
@@ -1160,7 +1283,7 @@ else:
         y_max = df_50["split_sec"].max() + 1.8
 
         fig_pace.update_layout(
-            font=dict(family="Inter, sans-serif", color="#b8c0d4"),
+            font=dict(family="Plus Jakarta Sans, sans-serif", color="#b8c0d4"),
             paper_bgcolor="rgba(27, 32, 54, 0.88)",
             plot_bgcolor="rgba(0, 0, 0, 0)",
             yaxis=dict(
