@@ -14,7 +14,7 @@ st.set_page_config(
 )
 
 SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ4z1vstw_vNusCuZdgYesIYbmvI52mD3sYKlTykpk370wyGAnfpbdru0VCj7c7CX9JBWzeBi_d1Evf/pub?gid=1598959285&single=true&output=csv"
-POLAR_CSV_URL = "INDSÆT_POLAR_CSV_LINK_HER"
+POLAR_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ4z1vstw_vNusCuZdgYesIYbmvI52mD3sYKlTykpk370wyGAnfpbdru0VCj7c7CX9JBWzeBi_d1Evf/pub?gid=244605641&single=true&output=csv"
 ATHLETE_NAME = "Sofus Balladone"
 LOGO_FILE = "agf_logo.png"
 
